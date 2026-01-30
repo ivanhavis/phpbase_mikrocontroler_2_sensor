@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "author": "LUNX",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -365.94,
+      "left": -89.5,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -398.1,
+      "left": 87.3,
+      "rotate": 90,
+      "attrs": { "distance": "141" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -409.6,
+      "left": -325.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": -644.2,
+      "left": -276.6,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo2",
+      "top": -644.2,
+      "left": 21,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ili9341",
+      "id": "lcd1",
+      "top": -372.1,
+      "left": -426.8,
+      "rotate": 270,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.2", "servo1:GND", "black", [ "v-153.6", "h-67.2" ] ],
+    [ "esp:GND.1", "ultrasonic1:GND", "black", [ "v19.05", "h115.2", "v9.6" ] ],
+    [ "servo2:GND", "esp:GND.3", "black", [ "v115.2", "h-153.6" ] ],
+    [ "ultrasonic1:ECHO", "esp:14", "green", [ "h-9.6", "v143.2", "h-124.8" ] ],
+    [ "ultrasonic1:TRIG", "esp:12", "limegreen", [ "h-19.2", "v172.4", "h-105.6" ] ],
+    [ "esp:5V", "ultrasonic1:VCC", "red", [ "v38.25", "h38.4", "v-192" ] ],
+    [ "esp:5V", "servo2:V+", "red", [ "v-0.15", "h28.8", "v-278.4", "h28.8" ] ],
+    [
+      "esp:5V",
+      "servo1:V+",
+      "red",
+      [ "v38.25", "h-230.4", "v-153.6", "h-163.2", "v-124.8", "h153.6" ]
+    ],
+    [ "servo1:PWM", "esp:4", "white", [ "v19.2", "h67.4", "v144", "h105.6" ] ],
+    [ "servo2:PWM", "esp:2", "white", [ "v124.8", "h-38.2", "v48", "h-9.6" ] ],
+    [ "lcd1:VCC", "esp:3V3", "red", [] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [] ],
+    [ "lcd1:CS", "esp:15", "green", [] ],
+    [ "lcd1:RST", "esp:17", "yellow", [] ],
+    [ "lcd1:D/C", "esp:21", "cyan", [] ],
+    [ "lcd1:SCK", "esp:18", "white", [] ],
+    [ "lcd1:MOSI", "esp:23", "orange", [] ],
+    [ "ldr1:GND", "esp:GND.2", "black", [] ],
+    [ "esp:3V3", "ldr1:VCC", "red", [] ],
+    [ "ldr1:AO", "esp:34", "purple", [] ]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,7 @@
+[wokwi]
+version = 1
+firmware = 'penutup.cc'
+elf = 'sketch.elf'
+
+[net]
+gateway="ws://localhost:9080"
